@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Noticias Emiliano - Blog del Colegio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+body {
+  font-family: 'Georgia', serif;
+  background-color: #f0f4ff;
+  color: #222;
+}
+
+/* ========== HEADER ========== */
+header {
+  background: linear-gradient(135deg, #6c00bd, #ff6f00);
+  color: white;
+  padding: 18px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header .logo {
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+header .logo span {
+  color: #ffe600;
+}
+
+header .date {
+  font-size: 13px;
+  opacity: 0.9;
+  font-family: Arial, sans-serif;
+}
+
+/* ========== NAV ========== */
+nav {
+  background-color: #3a0078;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 40px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  padding: 7px 16px;
+  border-radius: 20px;
+  transition: background 0.2s, color 0.2s;
+}
+
+nav a:hover,
+nav a.active {
+  background-color: #ff6f00;
+  color: white;
+}
+
+/* ========== BREAKING NEWS BAR ========== */
+.breaking-bar {
+  background-color: #ffe600;
+  color: #1a1a2e;
+  display: flex;
+  align-items: center;
+  padding: 9px 40px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  overflow: hidden;
+}
+
+.breaking-bar .label {
+  background-color: #ff2d55;
+  color: white;
+  font-weight: bold;
+  padding: 4px 12px;
+  border-radius: 4px;
+  margin-right: 16px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.breaking-bar .ticker {
+  white-space: nowrap;
+  animation: ticker 25s linear infinite;
+  font-weight: bold;
+}
+
+@keyframes ticker {
+  0%   { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* ========== LAYOUT ========== */
+.container {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+}
+
+/* ========== FEATURED NEWS ========== */
+.featured {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(108,0,189,0.15);
+  margin-bottom: 30px;
+  border-top: 5px solid #ff6f00;
+}
+
+.featured img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+}
+
+.featured .featured-content {
+  padding: 24px;
+}
+
+.featured .category-tag {
+  background: linear-gradient(90deg, #ff6f00, #ff2d55);
+  color: white;
+  font-size: 11px;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  padding: 5px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.featured h1 {
+  font-size: 24px;
+  line-height: 1.4;
+  margin-bottom: 12px;
+  color: #3a0078;
+}
+
+.featured p {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.featured .meta {
+  font-size: 12px;
+  color: #999;
+  font-family: Arial, sans-serif;
+  display: flex;
+  gap: 16px;
+}
+
+/* ========== NEWS GRID ========== */
+.news-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.news-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(108,0,189,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  border-top: 4px solid #6c00bd;
+}
+
+.news-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(108,0,189,0.2);
+}
+
+.news-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.news-card .card-content {
+  padding: 16px;
+}
+
+.news-card .category-tag {
+  background: linear-gradient(90deg, #3a0078, #6c00bd);
+  color: white;
+  font-size: 10px;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.news-card h3 {
+  font-size: 15px;
+  line-height: 1.4;
+  margin-bottom: 8px;
+  color: #3a0078;
+}
+
+.news-card p {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.news-card .meta {
+  font-size: 11px;
+  color: #aaa;
+  font-family: Arial, sans-serif;
+}
+
+/* ========== SIDEBAR ========== */
+.sidebar-section {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 10px rgba(108,0,189,0.1);
+  border-left: 4px solid #ff6f00;
+}
+
+.sidebar-section h4 {
+  font-size: 13px;
+  font-family: Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #6c00bd;
+  border-bottom: 2px solid #ffe600;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+/* Search */
+.search-box {
+  display: flex;
+  gap: 8px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 9px 12px;
+  border: 2px solid #e0d0ff;
+  border-radius: 20px;
+  font-size: 13px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.search-box input:focus {
+  border-color: #6c00bd;
+}
+
+.search-box button {
+  background: linear-gradient(135deg, #6c00bd, #ff6f00);
+  color: white;
+  border: none;
+  padding: 9px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* Trending */
+.trending-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  align-items: flex-start;
+}
+
+.trending-item .number {
+  font-size: 22px;
+  font-weight: bold;
+  color: #e0d0ff;
+  font-family: Arial, sans-serif;
+  line-height: 1;
+  min-width: 28px;
+}
+
+.trending-item h5 {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #3a0078;
+  margin-bottom: 4px;
+}
+
+.trending-item span {
+  font-size: 11px;
+  color: #aaa;
+  font-family: Arial, sans-serif;
+}
+
+/* Categories */
+.category-list {
+  list-style: none;
+}
+
+.category-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid #f0e8ff;
+  font-size: 13px;
+  font-family: Arial, sans-serif;
+}
+
+.category-list li:last-child {
+  border-bottom: none;
+}
+
+.category-list li a {
+  color: #333;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.category-list li a:hover {
+  color: #ff6f00;
+}
+
+.category-list li .count {
+  background: linear-gradient(90deg, #6c00bd, #ff6f00);
+  color: white;
+  font-size: 11px;
+  padding: 2px 9px;
+  border-radius: 10px;
+}
+
+/* Newsletter */
+.newsletter p {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.newsletter input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 2px solid #e0d0ff;
+  border-radius: 20px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  outline: none;
+}
+
+.newsletter button {
+  width: 100%;
+  background: linear-gradient(135deg, #ff6f00, #ff2d55);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: opacity 0.2s;
+}
+
+.newsletter button:hover {
+  opacity: 0.85;
+}
+
+/* ========== FOOTER ========== */
+footer {
+  background: linear-gradient(135deg, #3a0078, #6c00bd);
+  color: #ccc;
+  padding: 40px;
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+
+footer h5 {
+  color: #ffe600;
+  font-size: 14px;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+footer ul {
+  list-style: none;
+}
+
+footer ul li {
+  margin-bottom: 8px;
+}
+
+footer ul li a {
+  color: #ccc;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+footer ul li a:hover {
+  color: #ffe600;
+}
+
+footer p {
+  line-height: 1.7;
+}
+
+.footer-bottom {
+  background-color: #1e0040;
+  color: #888;
+  text-align: center;
+  padding: 14px 40px;
+  font-size: 12px;
+  font-family: Arial, sans-serif;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+  }
+
+  nav {
+    padding: 10px 20px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Noticias <span>Emiliano</span> 🏫</div>
+    <div class="date">Lunes, 30 de marzo de 2026 &nbsp;|&nbsp; Blog del Colegio</div>
+  </header>
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="active">🏠 Inicio</a>
+    <a href="#">📢 Avisos</a>
+    <a href="#">🏆 Deportes</a>
+    <a href="#">🎨 Arte y Cultura</a>
+    <a href="#">🔬 Ciencia</a>
+    <a href="#">🎉 Eventos</a>
+    <a href="#">📚 Académico</a>
+    <a href="#">😂 Humor</a>
+  </nav>
+  <!-- BREAKING NEWS -->
+  <div class="breaking-bar">
+    <span class="label">🔔 URGENTE</span>
+    <span class="ticker">¡El equipo de fútbol del colegio clasifica a la final regional! &nbsp;&nbsp;&nbsp; Mañana no hay clases de matemáticas por capacitación docente 🎉 &nbsp;&nbsp;&nbsp; La feria de ciencias será el próximo viernes en el patio central</span>
+  </div>
+  <!-- MAIN CONTENT -->
+  <div class="container">
+<!-- LEFT: MAIN FEED -->
+<main>
+
+  <!-- FEATURED -->
+  <article class="featured">
+    <img src="https://picsum.photos/seed/colegio1/800/400" alt="Noticia destacada" />
+    <div class="featured-content">
+      <span class="category-tag">🏆 Deportes</span>
+      <h1>¡El equipo de fútbol del colegio gana el torneo interescolar y pasa a la gran final!</h1>
+      <p>Con un marcador de 3 a 2 en tiempo extra, nuestro equipo venció al Colegio San Marcos en un partido emocionante que tuvo en vilo a toda la barra estudiantil. El próximo sábado jugaremos la final regional en el estadio municipal.</p>
+      <div class="meta">
+        <span>✍️ Por Emiliano García</span>
+        <span>🕐 Hace 1 hora</span>
+        <span>👁 2,340 lecturas</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- GRID -->
+  <div class="news-grid">
+
+    <article class="news-card">
+      <img src="https://picsum.photos/seed/colegio2/400/200" alt="Feria de Ciencias" />
+      <div class="card-content">
+        <span class="category-tag">🔬 Ciencia</span>
+        <h3>La feria de ciencias promete ser la mejor del año con más de 30 proyectos</h3>
+        <p>Alumnos de todos los grados presentarán experimentos sobre energía solar, robótica y medio ambiente este viernes.</p>
+        <div class="meta">✍️ Sofía Ramírez &nbsp;|&nbsp; 🕐 Hace 3 horas</div>
+      </div>
+    </article>
+
+    <article class="news-card">
+      <img src="https://picsum.photos/seed/colegio3/400/200" alt="Arte" />
+      <div class="card-content">
+        <span class="category-tag">🎨 Arte</span>
+        <h3>El mural del pasillo principal fue pintado por alumnos de 3° año y ya es viral</h3>
+        <p>El impresionante mural de 15 metros tardó dos semanas en completarse y representa la diversidad del colegio.</p>
+        <div class="meta">✍️ Valentina López &nbsp;|&nbsp; 🕐 Hace 5 horas</div>
+      </div>
+    </article>
+
+    <article class="news-card">
+      <img src="https://picsum.photos/seed/colegio4/400/200" alt="Evento" />
+      <div class="card-content">
+        <span class="category-tag">🎉 Eventos</span>
+        <h3>El acto del Día del Estudiante tendrá banda en vivo y juegos en el patio</h3>
+        <p>La dirección confirmó que habrá sorpresas especiales, bufé libre y la tan esperada guerra de agua entre cursos.</p>
+        <div class="meta">✍️ Mateo Herrera &nbsp;|&nbsp; 🕐 Hace 6 horas</div>
+      </div>
+    </article>
+
+    <article class="news-card">
+      <img src="https://picsum.photos/seed/colegio5/400/200" alt="Académico" />
+      <div class="card-content">
+        <span class="category-tag">📚 Académico</span>
+        <h3>Tres estudiantes del colegio clasifican a la olimpiada nacional de matemáticas</h3>
+        <p>Lucas, Camila y Tomás representarán a la institución tras obtener los mejores puntajes de la región en la prueba clasificatoria.</p>
+        <div class="meta">✍️ Profe Martínez &nbsp;|&nbsp; 🕐 Hace 8 horas</div>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<!-- RIGHT: SIDEBAR -->
+<aside class="sidebar">
+
+  <!-- Search -->
+  <div class="sidebar-section">
+    <h4>🔍 Buscar</h4>
+    <div class="search-box">
+      <input type="text" placeholder="Buscar en el blog..." />
+      <button>🔍</button>
+    </div>
+  </div>
+
+  <!-- Trending -->
+  <div class="sidebar-section">
+    <h4>🔥 Lo más leído</h4>
+
+    <div class="trending-item">
+      <span class="number">01</span>
+      <div>
+        <h5>¿Quién rompió la ventana del aula 7? La investigación continúa</h5>
+        <span>1,820 lecturas</span>
+      </div>
+    </div>
+
+    <div class="trending-item">
+      <span class="number">02</span>
+      <div>
+        <h5>El profesor de educación física llegó con un perro al colegio y todos enloquecieron</h5>
+        <span>1,540 lecturas</span>
+      </div>
+    </div>
+
+    <div class="trending-item">
+      <span class="number">03</span>
+      <div>
+        <h5>Nuevo menú del comedor: ¿mejora o sigue igual? Los alumnos opinan</h5>
+        <span>1,210 lecturas</span>
+      </div>
+    </div>
+
+    <div class="trending-item">
+      <span class="number">04</span>
+      <div>
+        <h5>Se suspende el examen de historia del lunes por ausencia del docente 🎉</h5>
+        <span>980 lecturas</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Categories -->
+  <div class="sidebar-section">
+    <h4>📂 Secciones</h4>
+    <ul class="category-list">
+      <li><a href="#">📢 Avisos</a><span class="count">18</span></li>
+      <li><a href="#">🏆 Deportes</a><span class="count">25</span></li>
+      <li><a href="#">🎨 Arte y Cultura</a><span class="count">12</span></li>
+      <li><a href="#">🔬 Ciencia</a><span class="count">9</span></li>
+      <li><a href="#">🎉 Eventos</a><span class="count">14</span></li>
+      <li><a href="#">📚 Académico</a><span class="count">31</span></li>
+      <li><a href="#">😂 Humor</a><span class="count">22</span></li>
+    </ul>
+  </div>
+
+  <!-- Newsletter -->
+  <div class="sidebar-section newsletter">
+    <h4>📬 Suscribite</h4>
+    <p>Recibí las noticias del colegio directo en tu correo. ¡No te perdás nada!</p>
+    <input type="email" placeholder="tu@correo.com" />
+    <button>¡Quiero suscribirme! 🚀</button>
+  </div>
+
+</aside>
+
+  </div>
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <h5>Noticias Emiliano 🏫</h5>
+      <p>El blog oficial de noticias del colegio. Hecho por y para los estudiantes desde 2024. ¡Todos somos parte de esta comunidad!</p>
+    </div>
+    <div>
+      <h5>Secciones</h5>
+      <ul>
+        <li><a href="#">📢 Avisos</a></li>
+        <li><a href="#">🏆 Deportes</a></li>
+        <li><a href="#">🎨 Arte y Cultura</a></li>
+        <li><a href="#">🎉 Eventos</a></li>
+        <li><a href="#">📚 Académico</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Info</h5>
+      <ul>
+        <li><a href="#">Quiénes somos</a></li>
+        <li><a href="#">Publicá tu nota</a></li>
+        <li><a href="#">Contacto</a></li>
+        <li><a href="#">Normas del blog</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    © 2026 Noticias Emiliano 🏫 — Blog estudiantil hecho con 💜 por los alumnos del colegio.
+  </div>
+</body>
+</html>
